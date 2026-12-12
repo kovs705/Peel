@@ -10,7 +10,7 @@ public enum PeelPhase: Equatable, Sendable {
 struct Film {
     static let camera: Float = 1100
     static let step: Float = 1 / 600
-    let mesh = FilmMesh()
+    let mesh: FilmMesh
     let side: Float
     private(set) var room: Point
     private(set) var points: [Vector]
@@ -33,7 +33,8 @@ struct Film {
         glued == 0 ? .detached : glued == initialCount ? .attached : .partial
     }
 
-    init(room: Point, center: Point, left: Bool) {
+    init(room: Point, center: Point, left: Bool, cut: FilmCut = FilmCut()) {
+        mesh = FilmMesh(cut: cut)
         self.room = room
         let direction: Float = left ? -1 : 1
         side = direction
@@ -85,7 +86,7 @@ struct Film {
             let r = 1 - s - t
             guard min(r, s, t) >= 0 else { continue }
             let z = points[a].z * r + points[b].z * s + points[c].z * t
-            guard z > top, FilmMesh.distance(mesh.rest[a] * r + mesh.rest[b] * s + mesh.rest[c] * t) <= 1 else { continue }
+            guard z > top, mesh.distance(mesh.rest[a] * r + mesh.rest[b] * s + mesh.rest[c] * t) <= 1 else { continue }
             top = z
             best = [(a, r), (b, s), (c, t)].filter { adhesion[$0.0] == 0 }.max { $0.1 < $1.1 }?.0
         }
@@ -145,7 +146,7 @@ struct Film {
             for j in tug.indices { tug[j] = 0 }
             for _ in 0..<2 {
                 for j in adhesion.indices where adhesion[j] > 0 {
-                    let reach = length(mesh.rest[i] - mesh.rest[j]) + 0.5 + (1 - adhesion[j]) * FilmMesh.gap * 1.5
+                    let reach = length(mesh.rest[i] - mesh.rest[j]) + 0.5 + (1 - adhesion[j]) * mesh.gap * 1.5
                     let delta = target - anchors[j]
                     let d = length(delta)
                     if d > reach {
@@ -246,7 +247,7 @@ struct Film {
             for j in mesh.neighbors[i] where adhesion[j] < adhesion[i] {
                 let apart = length(mesh.rest[j] - mesh.rest[i])
                 let delta = points[j] - points[i]
-                let rise = max(0, delta.z * FilmMesh.gap / apart)
+                let rise = max(0, delta.z * mesh.gap / apart)
                 let stretch = max(0, length(delta) / apart - 1)
                 pull = max(pull, rise / riseLimit + stretch / 0.05)
             }

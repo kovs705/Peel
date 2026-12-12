@@ -50,3 +50,19 @@ func peelAndRecover(left: Bool) throws {
     film.resize(room: Point(380, 440), center: center + Point(10, 20))
     #expect(film.pick(center + Point(131, 20)) != nil)
 }
+
+@Test(arguments: [true, false])
+func customCard(left: Bool) throws {
+    let cut = FilmCut(size: Point(240, 112), cornerRadius: 20)
+    let sign: Float = left ? -1 : 1
+    var film = Film(room: Point(392, 460), center: center, left: left, cut: cut)
+    #expect(film.mesh.cut.radius == 17.5)
+    #expect(film.mesh.bodyDistance(Point(116, 52)) > 0)
+    #expect(film.pick(center) == nil)
+    let tab = center + Point(132 * sign, 0)
+    let i = try #require(film.pick(tab))
+    film.grab(i, at: tab)
+    film.aim(Point(196, 454))
+    run(&film, frames: 70)
+    #expect(film.phase == .detached)
+}

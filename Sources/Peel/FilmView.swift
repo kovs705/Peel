@@ -5,10 +5,11 @@ import MetalKit
 struct FilmLayer: UIViewRepresentable {
     let left: Bool
     let center: CGPoint
+    var cut = FilmCut()
     let onChange: (PeelPhase) -> Void
 
     func makeUIView(context: Context) -> FilmView {
-        FilmView(left: left)
+        FilmView(left: left, cut: cut)
     }
 
     func updateUIView(_ view: FilmView, context: Context) {
@@ -19,6 +20,7 @@ struct FilmLayer: UIViewRepresentable {
 
 final class FilmView: MTKView {
     private let left: Bool
+    private let cut: FilmCut
     private var film: Film?
     private var renderer: FilmRenderer?
     private var timestamp: CFTimeInterval?
@@ -28,7 +30,8 @@ final class FilmView: MTKView {
         didSet { if oldValue != buttonCenter { setNeedsLayout() } }
     }
 
-    init(left: Bool) {
+    init(left: Bool, cut: FilmCut = FilmCut()) {
+        self.cut = cut
         self.left = left
         super.init(frame: .zero, device: MTLCreateSystemDefaultDevice())
         backgroundColor = .clear
@@ -55,7 +58,7 @@ final class FilmView: MTKView {
         let size = Point(Float(bounds.width), Float(bounds.height))
         let center = Point(buttonCenter)
         if film == nil {
-            film = Film(room: size, center: center, left: left)
+            film = Film(room: size, center: center, left: left, cut: cut)
         } else {
             film?.resize(room: size, center: center)
         }
@@ -127,8 +130,9 @@ private final class FilmRenderer {
     }
     struct Scene {
         let size: Point
-        let halfBody = FilmMesh.halfSize
+        let halfBody: Point
         let camera = Film.camera
+        let radius: Float
     }
 
     private let pipeline: MTLRenderPipelineState
@@ -175,7 +179,7 @@ private final class FilmRenderer {
         else { return false }
         encoder.setRenderPipelineState(pipeline)
         encoder.setVertexBuffer(vertices, offset: 0, index: 0)
-        var scene = Scene(size: film.room)
+        var scene = Scene(size: film.room, halfBody: film.mesh.cut.halfSize, radius: film.mesh.cut.radius)
         encoder.setVertexBytes(&scene, length: MemoryLayout<Scene>.stride, index: 1)
         encoder.setFragmentBytes(&scene, length: MemoryLayout<Scene>.stride, index: 1)
         for shadowPass in [true, false] {

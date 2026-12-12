@@ -21,6 +21,7 @@ struct Scene {
     float2 size;
     float2 halfBody;
     float camera;
+    float radius;
 };
 
 vertex Surface surfaceVertex(uint id [[vertex_id]], uint instance [[instance_id]],
@@ -59,7 +60,7 @@ float windows(float3 ray, float2 p) {
 
 fragment float4 shadeFilm(Surface in [[stage_in]], constant Scene &scene [[buffer(1)]],
                           constant bool &shadow [[buffer(2)]]) {
-    float body = rounded(in.rest, scene.halfBody, scene.halfBody.y);
+    float body = rounded(in.rest, scene.halfBody, scene.radius);
     float tab = rounded(in.rest - float2(scene.halfBody.x + 5, 0), float2(19, 10), 8);
     float h = max(6.f - abs(body - tab), 0.f);
     float sd = min(body, tab) - h * h / 24;
