@@ -1,0 +1,26 @@
+{
+  "" : {
+    "const-values" : "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/Objects-normal/arm64/Peel-primary.swiftconstvalues",
+    "dependencies" : "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/Objects-normal/arm64/Peel-primary.d",
+    "diagnostics" : "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/Objects-normal/arm64/Peel-primary.dia",
+    "emit-module-dependencies" : "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/Objects-normal/arm64/Peel-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/Objects-normal/arm64/Peel-primary-emit-module.dia",
+    "pch" : "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/Objects-normal/arm64/Peel-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/Objects-normal/arm64/Peel-primary.swiftdeps"
+  },
+  "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/DerivedSources/resource_bundle_accessor.swift" : {
+    "index-unit-output-path" : "/Peel.build/Release/Peel-t.build/Objects-normal/arm64/resource_bundle_accessor.o",
+    "llvm-bc" : "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/Objects-normal/arm64/resource_bundle_accessor.bc",
+    "object" : "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/Objects-normal/arm64/resource_bundle_accessor.o"
+  },
+  "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/Sources/Peel/Film.swift" : {
+    "index-unit-output-path" : "/Peel.build/Release/Peel-t.build/Objects-normal/arm64/Film.o",
+    "llvm-bc" : "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/Objects-normal/arm64/Film.bc",
+    "object" : "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/Objects-normal/arm64/Film.o"
+  },
+  "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/Sources/Peel/FilmMesh.swift" : {
+    "index-unit-output-path" : "/Peel.build/Release/Peel-t.build/Objects-normal/arm64/FilmMesh.o",
+    "llvm-bc" : "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/Objects-normal/arm64/FilmMesh.bc",
+    "object" : "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/Objects-normal/arm64/FilmMesh.o"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/DerivedSources/resource_bundle_accessor.swift" : {
+    "abi-baseline-json" : "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/Objects-normal/arm64/Peel.abi.json",
+    "const-values" : "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/Objects-normal/arm64/Peel-primary.swiftconstvalues",
+    "dependencies" : "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/Objects-normal/arm64/Peel-primary.d",
+    "diagnostics" : "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/Objects-normal/arm64/Peel-primary.dia",
+    "objc-header" : "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/Objects-normal/arm64/Peel-Swift.h",
+    "swiftdoc" : "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/Objects-normal/arm64/Peel.swiftdoc",
+    "swiftmodule" : "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/Objects-normal/arm64/Peel.swiftmodule",
+    "swiftsourceinfo" : "/Users/kovs/Documents/ChatGPT/SquidNote/Peel/.build/out/Intermediates.noindex/Peel.build/Release/Peel-t.build/Objects-normal/arm64/Peel.swiftsourceinfo"
+  }
+}

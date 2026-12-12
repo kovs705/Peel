@@ -1,0 +1,4 @@
+module Peel {
+header "Peel-Swift.h"
+export *
+}
