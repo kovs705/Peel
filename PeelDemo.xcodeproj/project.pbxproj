@@ -1,0 +1,437 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		788C2F50F1D1FBBAA47E473A /* PeelDemoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B98B07BE1FA909C0FF4C3018 /* PeelDemoApp.swift */; };
+		7AAD0E67F194D237BF818FEE /* Peel in Frameworks */ = {isa = PBXBuildFile; productRef = 8A861A372C7D2BAA585F2EC7 /* Peel */; };
+		B41437B9F16B65261968BC22 /* PeelDemoUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D8A52A17135E771EE758B87 /* PeelDemoUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8195EEBF6E3DD88639E2C566 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7445876F814982B17416B46E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8C5260A23B05C047DF950458;
+			remoteInfo = PeelDemo;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		3691E87BE371EBE26303CAB5 /* Peel */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Peel; path = Peel; sourceTree = SOURCE_ROOT; };
+		3D8A52A17135E771EE758B87 /* PeelDemoUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeelDemoUITests.swift; sourceTree = "<group>"; };
+		42BDA2FA2323E273C6390AC6 /* PeelDemo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PeelDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B98B07BE1FA909C0FF4C3018 /* PeelDemoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeelDemoApp.swift; sourceTree = "<group>"; };
+		EAD21E73F4F1CAD375A4BC5A /* PeelDemoUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PeelDemoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		040B5A47207BE878D8383A81 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7AAD0E67F194D237BF818FEE /* Peel in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		19A8EDC049A2AF02511E110B /* Demo */ = {
+			isa = PBXGroup;
+			children = (
+				B98B07BE1FA909C0FF4C3018 /* PeelDemoApp.swift */,
+			);
+			path = Demo;
+			sourceTree = "<group>";
+		};
+		8467B5E84C7CFF9B9EB1073A = {
+			isa = PBXGroup;
+			children = (
+				19A8EDC049A2AF02511E110B /* Demo */,
+				E648F4CAF7E2D7A7A502A1CB /* DemoUITests */,
+				888254EAF33D5B89FCCB695A /* Packages */,
+				94DB9817406EE5C05E0388EB /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		888254EAF33D5B89FCCB695A /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				3691E87BE371EBE26303CAB5 /* Peel */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		94DB9817406EE5C05E0388EB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				42BDA2FA2323E273C6390AC6 /* PeelDemo.app */,
+				EAD21E73F4F1CAD375A4BC5A /* PeelDemoUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E648F4CAF7E2D7A7A502A1CB /* DemoUITests */ = {
+			isa = PBXGroup;
+			children = (
+				3D8A52A17135E771EE758B87 /* PeelDemoUITests.swift */,
+			);
+			path = DemoUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		84DD0B30A3756B8F40140AAE /* PeelDemoUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B011A70E77E66ABA5DC3D3DC /* Build configuration list for PBXNativeTarget "PeelDemoUITests" */;
+			buildPhases = (
+				D6CA23E883FAAC826A2ECDBA /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1FD58C2CD532B5EEB0C33516 /* PBXTargetDependency */,
+			);
+			name = PeelDemoUITests;
+			packageProductDependencies = (
+			);
+			productName = PeelDemoUITests;
+			productReference = EAD21E73F4F1CAD375A4BC5A /* PeelDemoUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		8C5260A23B05C047DF950458 /* PeelDemo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5BC48272728B1C491153B3C2 /* Build configuration list for PBXNativeTarget "PeelDemo" */;
+			buildPhases = (
+				7568E1F57488B22F653B2EFE /* Sources */,
+				040B5A47207BE878D8383A81 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PeelDemo;
+			packageProductDependencies = (
+				8A861A372C7D2BAA585F2EC7 /* Peel */,
+			);
+			productName = PeelDemo;
+			productReference = 42BDA2FA2323E273C6390AC6 /* PeelDemo.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7445876F814982B17416B46E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					84DD0B30A3756B8F40140AAE = {
+						TestTargetID = 8C5260A23B05C047DF950458;
+					};
+				};
+			};
+			buildConfigurationList = 8C1E9010B6DF7A1371318297 /* Build configuration list for PBXProject "PeelDemo" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 8467B5E84C7CFF9B9EB1073A;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				59CB4C333889575B11A1F147 /* XCLocalSwiftPackageReference "Peel" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 94DB9817406EE5C05E0388EB /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8C5260A23B05C047DF950458 /* PeelDemo */,
+				84DD0B30A3756B8F40140AAE /* PeelDemoUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7568E1F57488B22F653B2EFE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				788C2F50F1D1FBBAA47E473A /* PeelDemoApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D6CA23E883FAAC826A2ECDBA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B41437B9F16B65261968BC22 /* PeelDemoUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1FD58C2CD532B5EEB0C33516 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8C5260A23B05C047DF950458 /* PeelDemo */;
+			targetProxy = 8195EEBF6E3DD88639E2C566 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		34F7749A7D66F43566B3AF4C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.squidnote.PeelDemoUITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PeelDemo;
+			};
+			name = Debug;
+		};
+		5CECDB5AC682BFDA39EB82AD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		ADC2A2A2287BE767E1972CC6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.squidnote.PeelDemo;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		C5172AA6ACB0E644EA66648F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.squidnote.PeelDemoUITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PeelDemo;
+			};
+			name = Release;
+		};
+		C943C2E720612A9C37EAB8D4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		E9913F7B66D7D446B089D4BE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.squidnote.PeelDemo;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5BC48272728B1C491153B3C2 /* Build configuration list for PBXNativeTarget "PeelDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E9913F7B66D7D446B089D4BE /* Debug */,
+				ADC2A2A2287BE767E1972CC6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8C1E9010B6DF7A1371318297 /* Build configuration list for PBXProject "PeelDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C943C2E720612A9C37EAB8D4 /* Debug */,
+				5CECDB5AC682BFDA39EB82AD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B011A70E77E66ABA5DC3D3DC /* Build configuration list for PBXNativeTarget "PeelDemoUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				34F7749A7D66F43566B3AF4C /* Debug */,
+				C5172AA6ACB0E644EA66648F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		59CB4C333889575B11A1F147 /* XCLocalSwiftPackageReference "Peel" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Peel;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8A861A372C7D2BAA585F2EC7 /* Peel */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Peel;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 7445876F814982B17416B46E /* Project object */;
+}

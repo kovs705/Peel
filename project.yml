@@ -1,0 +1,44 @@
+name: PeelDemo
+packages:
+  Peel:
+    path: Peel
+targets:
+  PeelDemo:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [Demo]
+    dependencies:
+      - package: Peel
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.squidnote.PeelDemo
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "6.0"
+  PeelDemoUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [DemoUITests]
+    dependencies:
+      - target: PeelDemo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.squidnote.PeelDemoUITests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: PeelDemo
+        SWIFT_VERSION: "6.0"
+schemes:
+  PeelDemo:
+    build:
+      targets:
+        PeelDemo: all
+    run:
+      config: Release
+    test:
+      config: Release
+      targets: [PeelDemoUITests]
