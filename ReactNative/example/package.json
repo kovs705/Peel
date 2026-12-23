@@ -1,0 +1,20 @@
+{
+  "name": "peel-example",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "ios": "expo run:ios"
+  },
+  "dependencies": {
+    "@shopify/react-native-skia": "2.14.0",
+    "expo": "58.1.1",
+    "expo-build-properties": "~58.0.12",
+    "expo-gl": "~58.0.4",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-peel-button": "0.6.0",
+    "react-native-safe-area-context": "5.11.1"
+  }
+}

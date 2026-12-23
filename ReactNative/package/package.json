@@ -1,0 +1,29 @@
+{
+  "name": "react-native-peel-button",
+  "version": "0.6.0",
+  "description": "Interactive peel button with SwiftUI and Metal on iOS and Expo GL on Android.",
+  "license": "UNLICENSED",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "react-native": "src/index.ts",
+  "files": [
+    "dist",
+    "src",
+    "ios",
+    "ExpoPeel.podspec",
+    "expo-module.config.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.cjs",
+    "prepack": "npm run sync:swift && npm run build",
+    "sync:swift": "node scripts/sync-swift.cjs"
+  },
+  "peerDependencies": {
+    "@shopify/react-native-skia": ">=2.2 <3",
+    "expo-gl": ">=15 <59",
+    "react": ">=19 <20",
+    "react-native": ">=0.81 <1",
+    "expo": ">=54 <59"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "peel-workspace",
+  "private": true,
+  "workspaces": [
+    "package",
+    "example"
+  ],
+  "scripts": {
+    "build": "npm run build -w react-native-peel-button",
+    "test": "npm test -w react-native-peel-button && tsc --noEmit -p example",
+    "start": "npm run start -w example",
+    "pack:button": "npm pack -w react-native-peel-button --pack-destination ."
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.3",
+    "prettier": "^3.9.9",
+    "react": "19.3.0",
+    "typescript": "~6.0.3"
+  }
+}

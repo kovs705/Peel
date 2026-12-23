@@ -1,0 +1,11 @@
+node_modules/
+.expo/
+dist/
+*.tsbuildinfo
+
+example/ios/
+example/android/
+
+# Keep only the installable archive linked from the README.
+*.tgz
+!react-native-peel-button-0.6.0.tgz

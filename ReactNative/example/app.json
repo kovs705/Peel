@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Peel Playground",
+    "slug": "peel-playground",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "bundleIdentifier": "dev.squidnote.peel.expo"
+    },
+    "android": {
+      "package": "dev.squidnote.peel.expo"
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "17.0"
+          }
+        }
+      ]
+    ]
+  }
+}
