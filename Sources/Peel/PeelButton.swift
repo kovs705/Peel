@@ -1,7 +1,7 @@
 #if os(iOS)
 import SwiftUI
 
-/// A 220 × 84 button inside a flexible play area. Its bounds contain the loose film.
+/// A 220 × 84 button inside a flexible play area. Released film falls through the bottom edge.
 /// Give it at least 280 points of width and enough height to pull the film free.
 public struct PeelButton: View {
     public enum Tab: Sendable { case left, right }
@@ -11,6 +11,7 @@ public struct PeelButton: View {
     private let done: String
     private let tab: Tab
     private let edge: Edge
+    private let material: PeelMaterial
     private let onPhaseChange: (PeelPhase) -> Void
     private let action: (() -> Void)?
 
@@ -22,12 +23,14 @@ public struct PeelButton: View {
     /// With an action, the label stays unchanged. Without one, show `done` for 1.6 seconds.
     public init(_ label: String = "Save", done: String = "Saved",
                 tab: Tab = .right, edge: Edge = .lined,
+                material: PeelMaterial = .transparent,
                 onPhaseChange: @escaping (PeelPhase) -> Void = { _ in },
                 action: (() -> Void)? = nil) {
         self.label = label
         self.done = done
         self.tab = tab
         self.edge = edge
+        self.material = material
         self.onPhaseChange = onPhaseChange
         self.action = action
     }
@@ -74,7 +77,7 @@ public struct PeelButton: View {
                 .animation(reduceMotion ? nil : spring, value: pressed)
                 .position(center)
 
-                FilmLayer(left: tab == .left, center: center) { next in
+                FilmLayer(left: tab == .left, center: center, material: material) { next in
                     phase = next
                     onPhaseChange(next)
                 }

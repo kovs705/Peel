@@ -13,17 +13,20 @@ public struct PeelView<Content: View>: View {
     private let cornerRadius: CGFloat
     private let tab: PeelButton.Tab
     private let resetKey: Int
+    private let material: PeelMaterial
     private let onPhaseChange: (PeelPhase) -> Void
     private let content: Content
     @State private var size = CGSize.zero
     @State private var phase = PeelPhase.attached
 
     public init(cornerRadius: CGFloat = 0, tab: PeelButton.Tab = .right, resetKey: Int = 0,
+                material: PeelMaterial = .transparent,
                 onPhaseChange: @escaping (PeelPhase) -> Void = { _ in },
                 @ViewBuilder content: () -> Content) {
         self.cornerRadius = cornerRadius
         self.tab = tab
         self.resetKey = resetKey
+        self.material = material
         self.onPhaseChange = onPhaseChange
         self.content = content()
     }
@@ -44,7 +47,7 @@ public struct PeelView<Content: View>: View {
                 .onGeometryChange(for: CGSize.self) { $0.size } action: { size = $0 }
                 .position(center)
             if size.width > 0 && size.height > 0 {
-                FilmLayer(left: sheet.left, center: center, cut: cut, onChange: report)
+                FilmLayer(left: sheet.left, center: center, cut: cut, material: material, onChange: report)
                     .frame(width: room.size.width, height: room.size.height)
                     .id(sheet)
                     .accessibilityHidden(true)

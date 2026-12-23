@@ -6,6 +6,7 @@ struct FilmLayer: UIViewRepresentable {
     let left: Bool
     let center: CGPoint
     var cut = FilmCut()
+    let material: PeelMaterial
     let onChange: (PeelPhase) -> Void
 
     func makeUIView(context: Context) -> FilmView {
@@ -14,11 +15,37 @@ struct FilmLayer: UIViewRepresentable {
 
     func updateUIView(_ view: FilmView, context: Context) {
         view.onChange = onChange
+        view.material = material
         view.buttonCenter = center
     }
 }
 
-final class FilmView: MTKView {
+final class FilmView: UIView, MTKViewDelegate {
+    private let metal = MTKView(frame: .zero, device: MTLCreateSystemDefaultDevice())
+    private var blur: UIVisualEffectView?
+    private var maskShape: CAShapeLayer?
+    private var tint = SIMD4<Float>.zero
+    var material = PeelMaterial.transparent {
+        didSet {
+            guard material != oldValue, renderer != nil else { return }
+            tint = material.tint
+            blur?.removeFromSuperview()
+            blur = nil
+            maskShape = nil
+            if material == .blurred {
+                let effect = UIVisualEffectView(effect: UIBlurEffect(style: .systemUltraThinMaterial))
+                effect.isUserInteractionEnabled = false
+                let mask = UIView()
+                let shape = CAShapeLayer()
+                mask.layer.addSublayer(shape)
+                maskShape = shape
+                effect.mask = mask
+                insertSubview(effect, belowSubview: metal)
+                blur = effect
+            }
+            setNeedsLayout()
+        }
+    }
     private let left: Bool
     private let cut: FilmCut
     private var film: Film?
@@ -33,17 +60,18 @@ final class FilmView: MTKView {
     init(left: Bool, cut: FilmCut = FilmCut()) {
         self.cut = cut
         self.left = left
-        super.init(frame: .zero, device: MTLCreateSystemDefaultDevice())
-        backgroundColor = .clear
-        clearColor = MTLClearColorMake(0, 0, 0, 0)
-        isOpaque = false
-        isPaused = true
-        preferredFramesPerSecond = 60
-        isAccessibilityElement = false
-        guard let device else { return }
-        sampleCount = device.supportsTextureSampleCount(4) ? 4 : 1
+        super.init(frame: .zero)
+        metal.backgroundColor = .clear
+        metal.clearColor = MTLClearColorMake(0, 0, 0, 0)
+        metal.isOpaque = false
+        metal.isPaused = true
+        metal.isUserInteractionEnabled = false
+        metal.delegate = self
+        addSubview(metal)
+        guard let device = metal.device else { return }
+        metal.sampleCount = device.supportsTextureSampleCount(4) ? 4 : 1
         do {
-            renderer = try FilmRenderer(device: device, samples: sampleCount)
+            renderer = try FilmRenderer(device: device, samples: metal.sampleCount)
         } catch {
             // Keep the underlying SwiftUI action available if the GPU cannot render the film.
             print("Peel renderer unavailable: \(error)")
@@ -55,6 +83,9 @@ final class FilmView: MTKView {
     override func layoutSubviews() {
         super.layoutSubviews()
         guard renderer != nil, bounds.width > 0, bounds.height > 0 else { return }
+        metal.frame = bounds
+        blur?.frame = bounds
+        blur?.mask?.frame = bounds
         let size = Point(Float(bounds.width), Float(bounds.height))
         let center = Point(buttonCenter)
         if film == nil {
@@ -66,13 +97,15 @@ final class FilmView: MTKView {
     }
 
     private func wake() {
-        if isPaused {
+        if metal.isPaused {
             timestamp = nil
-            isPaused = false
+            metal.isPaused = false
         }
     }
 
-    override func draw(_ rect: CGRect) {
+    func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {}
+
+    func draw(in view: MTKView) {
         guard let renderer, film != nil else { return }
         let now = CACurrentMediaTime()
         let dt = timestamp.map { now - $0 } ?? 1 / 60
@@ -81,7 +114,25 @@ final class FilmView: MTKView {
         let busy = film?.advance(Float(dt)) ?? false
         guard let film else { return }
         if phase != film.phase { onChange?(film.phase) }
-        if renderer.draw(film, in: self) && !busy { isPaused = true }
+        if !busy && film.phase == .detached {
+            metal.isPaused = true
+            isHidden = true
+            self.film = nil
+            self.renderer = nil
+            metal.releaseDrawables()
+            maskShape = nil
+            blur?.removeFromSuperview()
+            blur = nil
+            return
+        }
+        if let blur, let mask = blur.mask {
+            maskShape?.path = film.blurPath()
+            // UIVisualEffectView copies its mask into the backdrop layers.
+            blur.mask = mask
+        }
+        if renderer.draw(film, tint: tint, in: view) && !busy {
+            metal.isPaused = true
+        }
     }
 
     // Touches on stuck plastic must reach the actual button below this transparent view.
@@ -116,6 +167,40 @@ final class FilmView: MTKView {
     }
 }
 
+private extension Film {
+    // Clip the mesh border to the same rounded cut as Metal. Keep overlapping folds filled.
+    func blurPath() -> CGPath {
+        let path = CGMutablePath()
+        let screen = points.map(project)
+        let distance = mesh.edgeDistance
+        var polygon = [CGPoint]()
+        for face in mesh.faces {
+            polygon.removeAll(keepingCapacity: true)
+            let a = screen[face.y] - screen[face.x], b = screen[face.z] - screen[face.x]
+            let forward = a.x * b.y >= b.x * a.y
+            var i = face.x
+            for k in 1...3 {
+                let j = face[forward ? k % 3 : 3 - k]
+                if (distance[i] <= 0) != (distance[j] <= 0) {
+                    let t = distance[i] / (distance[i] - distance[j])
+                    polygon.append(CGPoint(screen[i] + (screen[j] - screen[i]) * t))
+                }
+                if distance[j] <= 0 { polygon.append(CGPoint(screen[j])) }
+                i = j
+            }
+            if polygon.count >= 3 {
+                path.addLines(between: polygon)
+                path.closeSubpath()
+            }
+        }
+        return path
+    }
+}
+
+private extension CGPoint {
+    init(_ p: Point) { self.init(x: CGFloat(p.x), y: CGFloat(p.y)) }
+}
+
 private extension SIMD2 where Scalar == Float {
     init(_ point: CGPoint) { self.init(Float(point.x), Float(point.y)) }
 }
@@ -133,6 +218,7 @@ private final class FilmRenderer {
         let halfBody: Point
         let camera = Film.camera
         let radius: Float
+        let tint: SIMD4<Float>
     }
 
     private let pipeline: MTLRenderPipelineState
@@ -156,7 +242,7 @@ private final class FilmRenderer {
         pipeline = try device.makeRenderPipelineState(descriptor: descriptor)
     }
 
-    func draw(_ film: Film, in view: MTKView) -> Bool {
+    func draw(_ film: Film, tint: SIMD4<Float>, in view: MTKView) -> Bool {
         let particles = film.points.indices.map {
             Particle(point: film.points[$0], normal: film.normals[$0],
                      rest: film.mesh.rest[$0], contact: film.contact[$0])
@@ -179,7 +265,7 @@ private final class FilmRenderer {
         else { return false }
         encoder.setRenderPipelineState(pipeline)
         encoder.setVertexBuffer(vertices, offset: 0, index: 0)
-        var scene = Scene(size: film.room, halfBody: film.mesh.cut.halfSize, radius: film.mesh.cut.radius)
+        var scene = Scene(size: film.room, halfBody: film.mesh.cut.halfSize, radius: film.mesh.cut.radius, tint: tint)
         encoder.setVertexBytes(&scene, length: MemoryLayout<Scene>.stride, index: 1)
         encoder.setFragmentBytes(&scene, length: MemoryLayout<Scene>.stride, index: 1)
         for shadowPass in [true, false] {

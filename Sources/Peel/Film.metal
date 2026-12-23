@@ -22,6 +22,7 @@ struct Scene {
     float2 halfBody;
     float camera;
     float radius;
+    float4 tint;
 };
 
 vertex Surface surfaceVertex(uint id [[vertex_id]], uint instance [[instance_id]],
@@ -80,6 +81,7 @@ fragment float4 shadeFilm(Surface in [[stage_in]], constant Scene &scene [[buffe
     float facing = dot(normal, eye);
     float4 result = float4(0, .29, .71, 1) * .028;
     result = coat(result, float3(1), mix(facing < 0 ? .085f : .06f, .045f, stuck));
+    if (scene.tint.a > 0) result = scene.tint;
     result = coat(result, float3(.93, .94, .96), onTab * .6);
     float2 grip = abs(in.rest - float2(scene.halfBody.x + 13.5, 0));
     float ridge = 1 - smoothstep(.45f, 1.05f, min(grip.x, abs(grip.x - 3.6)));
@@ -88,6 +90,10 @@ fragment float4 shadeFilm(Surface in [[stage_in]], constant Scene &scene [[buffe
     float mirror = mix(.07f, .045f, stuck);
     mirror = min(.5f, mirror + (1 - mirror) * powr(saturate(1 - abs(facing)), 4.f));
     float light = windows(reflect(-eye, normal), in.point.xy - mid);
+    if (scene.tint.a > 0) {
+        result.rgb *= mix(.72f, 1.f, saturate(facing));
+        mirror *= smoothstep(.02f, .45f, length(normal.xy));
+    }
     result = coat(result, float3(light), mirror);
     float turn = length(normal.xy);
     result.rgb += .13 * smoothstep(.15f, .3f, turn) * (1 - smoothstep(.38f, .55f, turn));

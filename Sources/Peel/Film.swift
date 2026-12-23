@@ -33,6 +33,8 @@ struct Film {
         glued == 0 ? .detached : glued == initialCount ? .attached : .partial
     }
 
+    private var falling: Bool { glued == 0 && held == nil }
+
     init(room: Point, center: Point, left: Bool, cut: FilmCut = FilmCut()) {
         mesh = FilmMesh(cut: cut)
         self.room = room
@@ -73,6 +75,7 @@ struct Film {
 
     // Choose the foremost loose triangle, then allow a finger-sized margin outside the cut.
     func pick(_ p: Point) -> Int? {
+        guard !falling else { return nil }
         let screen = points.map(project)
         var top = -Float.infinity
         var best: Int?
@@ -127,6 +130,7 @@ struct Film {
             clock -= Self.step
         }
         updateSurface()
+        if falling { return points.contains { $0.y <= room.y } }
         if still >= 0.5 && held == nil {
             for i in velocity.indices { velocity[i] = .zero }
             return false
@@ -228,13 +232,14 @@ struct Film {
     }
 
     private mutating func collide() {
+        let bottom = falling ? Float.infinity : room.y
         for i in points.indices where !fixed[i] && i != held {
             points[i].z = min(depth, max(adhesion[i] > 0 ? 0 : 0.6, points[i].z))
             if !mesh.solid[i] { continue }
             let inset = room / 2 - (room / 2 - 2) * (1 - points[i].z / Self.camera)
-            if points[i].y > room.y - inset.y { landed[i] = true }
+            if points[i].y > bottom - inset.y { landed[i] = true }
             points[i].x = max(inset.x, min(room.x - inset.x, points[i].x))
-            points[i].y = max(inset.y, min(room.y - inset.y, points[i].y))
+            points[i].y = max(inset.y, min(bottom - inset.y, points[i].y))
         }
     }
 

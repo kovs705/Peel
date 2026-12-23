@@ -24,6 +24,7 @@ struct FilmMesh {
     let gap: Float
     var rest: [Point] = []
     var solid: [Bool] = []
+    var edgeDistance: [Float] = []
     var adhesive: [Float] = []
     var faces: [SIMD3<Int>] = []
     var links: [Link] = []
@@ -68,6 +69,7 @@ struct FilmMesh {
             let p = grid[i]
             rest.append(p)
             solid.append(distances[i] <= 1.5)
+            edgeDistance.append(distances[i])
             let tab = bodyDistance(p) > 0.5 && p.x > cut.halfSize.x - gap
                 && abs(p.y) < 10 + 1.5 * gap
             adhesive.append(tab ? 0 : 1)
